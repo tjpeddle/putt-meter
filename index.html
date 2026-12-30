@@ -37,7 +37,7 @@ input{font:600 20px Barlow,sans-serif;width:100%;min-height:46px;padding:6px 10p
 #ver{font-size:22px;font-weight:600;min-height:32px}
 .set{display:grid;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.set input,.set select{display:block;margin:0}.set label{font-weight:600;font-size:15px}
 #row{display:flex;gap:10px;flex-wrap:wrap}#row>*{flex:1 1 130px}
-#fix{display:flex;gap:10px;align-items:end}#fix label{flex:1;font-weight:600}
+#near button{padding:8px 4px;font-size:15px}#near .on{grid-column:1/-1}
 h2{font:700 25px/1.1 "Barlow Condensed",sans-serif;margin:6px 0 4px}
 #sum{margin:0;color:var(--soft)}#bars{display:grid;gap:5px;margin-top:8px}
 .b{display:grid;grid-template-columns:64px minmax(0,1fr) 84px;gap:10px;align-items:center;font-weight:600}
@@ -65,7 +65,7 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:5px}
 <label>Stimp<input id="stimp" type="number" inputmode="decimal" min="4" max="16" step="0.1" value="10"></label>
 <label>Best finish past hole (ft)<input id="past" type="number" inputmode="decimal" min="0" max="5" step="0.5" value="1"></label>
 <label>Percent slope<select id="slope"><option value="4">4% uphill, very steep</option><option value="3">3% uphill, steep</option><option value="2">2% uphill</option><option value="1">1% uphill, slight</option><option value="0" selected>0% flat</option><option value="-1">1% downhill, slight</option><option value="-2">2% downhill</option><option value="-3">3% downhill, steep</option><option value="-4">4% downhill, very steep</option></select></label></div>
-<div id="fix" hidden><label>Really rolled (ft)<input id="actual" type="number" inputmode="decimal" min="0.5" max="150" step="0.1"></label><button id="cal">Correct meter</button></div>
+<div id="fix" class="box" hidden><b>Where did it really finish?</b><div id="near" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"></div><p style="color:var(--soft)">One tap corrects the meter. 4 putts tune it. Or type the measured roll:</p><div class="two"><label>Really rolled (ft)<input id="actual" type="number" inputmode="decimal" min="0.5" max="150" step="0.1"></label><button id="cal">Correct meter</button></div></div>
 <div><button id="lvl" style="width:100%">Measure slope with this phone</button>
 <div id="lv" hidden style="background:#0a2a17;border-radius:12px;padding:14px 16px;margin-top:10px"><b id="lt" style="font-size:20px;line-height:1.3;display:block"></b><div id="ln" style="font:700 54px/1 'Barlow Condensed',sans-serif;margin:10px 0"></div><p id="lx" style="margin:0 0 12px;color:var(--soft)"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="lb" class="main" style="flex:1 1 150px">Zero this phone</button><button id="lc" style="flex:1 1 100px">Close</button></div></div></div>
 <div class="box"><div class="two"><button id="beat" aria-pressed="false">Tempo beat off</button><label>Beat speed<select id="bpm"><option value="0.47">Quick</option><option value="0.53">Medium quick</option><option value="0.6" selected>Tour average</option><option value="0.67">Smooth</option><option value="0.73">Slow</option></select></label></div>
@@ -73,7 +73,7 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:5px}
 <div id="row"><button id="guess" aria-pressed="false">Guess first off</button><button id="voice" aria-pressed="true">Voice on</button><button id="again">Find ball again</button></div>
 <p id="aw" style="margin:0;color:var(--soft)">The screen stays on while the camera, beat or a game is running.</p>
 <div><h2>This session</h2><p id="sum">No putts yet.</p><div id="bars"></div></div>
-<div><h2>Calibrate to your green</h2><ol><li>Enter the green's <b>Stimp</b>, then tap <b>Measure slope</b> or pick uphill, downhill or flat.</li><li>Pick a line 10 to 20 feet long with nothing in the way. The ball has to stop on its own, not in the hole.</li><li>Putt and wait for the distance.</li><li>Measure from where the ball started to where it stopped. Use feet with a decimal: 6 inches is .5, so 15 feet 6 inches is 15.5.</li><li>Type it in <b>Really rolled</b>, which appears after each putt, and tap <b>Correct meter</b> before you hit the next one.</li><li>Do 4 putts. Skip any that hit something.</li></ol>
+<div><h2>Calibrate to your green</h2><ol><li>Enter the green's <b>Stimp</b>, then tap <b>Measure slope</b> or pick uphill, downhill or flat.</li><li>Pick a line 10 to 20 feet long with nothing in the way. Let the ball stop on its own if you can. If it drops, tap <b>At the hole</b>.</li><li>Putt and wait for the distance.</li><li>Measure from where the ball started to where it stopped. Use feet with a decimal: 6 inches is .5, so 15 feet 6 inches is 15.5.</li><li>Easiest: putt to a hole at your <b>Target</b> distance, then tap where the ball finished, such as <b>1 short</b>. Or type the measured roll and tap <b>Correct meter</b>. Do it before the next putt.</li><li>Do 4 putts. Skip any that hit something.</li></ol>
 <p id="cinfo" style="color:var(--soft)"></p><button id="reset" hidden>Clear correction</button>
 <p style="color:var(--soft)">On a different green or carpet, tap Clear correction and do it again.</p></div>
 <div><h2>Setup</h2><ol><li>Use a plain white ball. Nothing else goes on the ground.</li><li>Turn the phone on its side and face the ball from across your line, about 4 to 6 feet away.</li><li>Follow the voice until it says it is locked on, then lean the phone on something so it stays still.</li><li>Leave 2 to 4 feet of open ground in the picture on the side you putt toward.</li><li>Putt. For the next one, set a ball down near the same spot and wait for the beep.</li><li>If it circles the wrong thing, tap your ball on the screen.</li></ol></div>
@@ -109,13 +109,15 @@ function circle(x,y,r0){const g=grab(x,y,r0*2.4+4);if(!g)return null;const{d,w,h
   const n=k.length,A=xx-sx*sx/n,B=xy-sx*sy/n,C=yy-sy*sy/n,P=(xz-sx*z/n)/2,Q=(yz-sy*z/n)/2,det=A*C-B*B;if(det<1e-6)return null;const a=(P*C-Q*B)/det,b=(A*Q-B*P)/det;if(Math.hypot(a,b)>R)return null;
   cx+=a;cy+=b;R=Math.sqrt(Math.max(1,(z-2*a*sx-2*b*sy)/n+a*a+b*b));frac=n/40;con=med(k.map(q=>q.b))}
  if(R<4||R>r0*2)return null;return{x:cx+g.X,y:cy+g.Y,r:R,frac,con}}
+/* How colored the middle of a spot is: a golf ball is near 0, dirt, sand and dry grass are well above. */
+function tint(d,w,h,x,y,r){const q=Math.max(1,r*.5),o=[];for(let j=Math.floor(y-q);j<=y+q;j++)for(let i=Math.floor(x-q);i<=x+q;i++){if(i<0||j<0||i>=w||j>=h)continue;const k=(j*w+i)*4,m=Math.max(d[k],d[k+1],d[k+2]);o.push((m-Math.min(d[k],d[k+1],d[k+2]))/(m||1))}return o.length?med(o):1}
 /* Whole-picture search for small bright spots, then the round-edge test on the best of them. */
 function search(){const W=v.videoWidth,H=v.videoHeight,M=Math.max(W,H),k=640/M,w=Math.round(W*k),h=Math.round(H*k);if(mk.width!==w||mk.height!==h){mk.width=w;mk.height=h}mx.drawImage(v,0,0,w,h);
  const d=mx.getImageData(0,0,w,h).data,I=new Float64Array((w+1)*(h+1));let lum=0;for(let y=0,j=0;y<h;y++){let row=0;for(let x=0;x<w;x++,j+=4){row+=wh(d[j],d[j+1],d[j+2]);lum+=d[j+1];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+row}}lum/=w*h;
  const box=(x,y,q)=>{const a=Math.max(0,x-q),b=Math.max(0,y-q),c=Math.min(w,x+q+1),e=Math.min(h,y+q+1);return[I[e*(w+1)+c]-I[b*(w+1)+c]-I[e*(w+1)+a]+I[b*(w+1)+a],(c-a)*(e-b)]},pk=[];
  for(const r of[3.5,5,7,10,14,20]){const q=Math.max(1,Math.round(r*.6)),i1=Math.round(r*1.2),o1=Math.round(r*1.9)+1,st=r<8?2:3;for(let y=i1;y<h-i1;y+=st)for(let x=i1;x<w-i1;x+=st){const a=box(x,y,q),b=box(x,y,i1),c=box(x,y,o1),n=a[0]/a[1]-(c[0]-b[0])/(c[1]-b[1]);if(n>9)pk.push({x,y,r,n})}}
  pk.sort((a,b)=>b.n-a.n);const keep=[];for(const q of pk){if(keep.length>44)break;if(!keep.some(o=>Math.hypot(o.x-q.x,o.y-q.y)<Math.max(4,o.r*.8)&&Math.abs(Math.log(o.r/q.r))<.5))keep.push(q)}
- let best=null;for(const q of keep){const c=circle((q.x+.5)/k,(q.y+.5)/k,q.r/k);if(!c||c.con<8||c.frac<.55)continue;let sc=c.frac*3+Math.min(c.con,60)/40;
+ let best=null;for(const q of keep){const c=circle((q.x+.5)/k,(q.y+.5)/k,q.r/k);if(!c||c.con<8||c.frac<.55||!pref&&tint(d,w,h,c.x*k,c.y*k,c.r*k)>.2)continue;let sc=c.frac*3+Math.min(c.con,60)/40;
   const near=(o,b)=>{if(o)sc+=b*Math.max(0,1-Math.hypot(o[0]-c.x,o[1]-c.y)/(M*.12))};near(spot,1.2);near(pref,5);if(!view(c))sc+=1.5;if(!best||sc>best.sc)best={...c,sc}}
  return{best,lum}}
 
@@ -169,7 +171,7 @@ function next(){const id=loop;!plain&&v.requestVideoFrameCallback?v.requestVideo
 function paint(){const id=loop;beat=performance.now();const f=()=>{if(id!==loop||mode==='off')return;overlay();if(!plain&&performance.now()-beat>1500&&v.videoWidth){plain=true;clockKey=null;seen=[];next()}requestAnimationFrame(f)};f()}
 function fresh(m='find'){mode=m;buf=[];home=null;bg=null;cand=null;hits=0;rs=[];pts=[];lost=0}
 function view(c){const W=v.videoWidth,H=v.videoHeight,p=2*c.r/BALL,room=Math.max(W>H?Math.max(c.x,W-c.x):Math.max(c.y,H-c.y))/p,e=1.6*p;
- if(c.r<6.5)return'Move closer to the ball.';if(room<16||c.r>42)return'Move back a little.';if(c.x<e||c.y<e||c.x>W-e||c.y>H-e)return'Move the ball away from the edge of the picture.';return''}
+ if(c.r<6.5)return'Move closer to the ball.';if(room<16||c.r>Math.max(W,H)*.0165)return'Move back a little.';if(c.x<e||c.y<e||c.x>W-e||c.y>H-e)return'Move the ball away from the edge of the picture.';return''}
 function tick(t,dt){if(sloping)return;
  if(mode==='find'){if(t-scanT<.15&&t>=scanT)return;scanT=t;const{best:c,lum}=search();
   if(!c){hits=0;cand=null;if(t-oddT>1.2||t<oddT)cue(lum<38?'It is too dark here. Add some light.':'Looking for the ball. Point the phone at it.');return}
@@ -192,7 +194,7 @@ function tick(t,dt){if(sloping)return;
     if(Z.D>8*ppi&&(t-Z.t>.13||Z.t-q[0].t>.9)&&(q.length>5||out))return finish(q)}}
   if(t-homeT>2.6)fresh()}}
 let still=0,wob=0;
-function finish(q){const h0=home,r0=rad,p0=ppi,whole=q.filter(b=>b.x>r0*1.4&&b.y>r0*1.4&&b.x<v.videoWidth-r0*1.4&&b.y<v.videoHeight-r0*1.4);if(whole.length>4)q=whole;why='';fresh();spot=h0;quiet=performance.now()/1000+8;const back='Waiting for the next ball…',missed=t=>{why=t;note(q,h0,r0,null);const L=q.at(-1).D/p0;if(L>18)bad('Missed that one. Go again.');else status(back)};
+function finish(q){const h0=home,r0=rad,whole=q.filter(b=>b.x>r0*1.4&&b.y>r0*1.4&&b.x<v.videoWidth-r0*1.4&&b.y<v.videoHeight-r0*1.4);if(whole.length>4)q=whole;const p0=ppi;why='';fresh();spot=h0;quiet=performance.now()/1000+8;const back='Waiting for the next ball…',missed=t=>{why=t;note(q,h0,r0,null);const L=q.at(-1).D/p0;if(L>18)bad('Missed that one. Go again.');else status(back)};
  if(q.length<2)return status(back);const Z=q.at(-1),L=Math.hypot(Z.x-h0[0],Z.y-h0[1]),u=[(Z.x-h0[0])/L,(Z.y-h0[1])/L];
  const off=Math.max(...q.map(b=>Math.abs((b.x-h0[0])*u[1]-(b.y-h0[1])*u[0])))/p0;
  /* A real putt shows up in most frames. A few scattered patches are something else. */
@@ -330,7 +332,10 @@ try{const s=JSON.parse(localStorage.livePutt||'{}');for(const k of keep)if(s[k]!
 function local(){try{localStorage.livePutt=JSON.stringify({...Object.fromEntries(keep.map(k=>[k,k==='target'&&oldTarget!==null?oldTarget:$(k).value])),games,guess,cal2:cal,zero})}catch{}}
 for(const k of keep)$(k).oninput=()=>{local();render()};
 async function saveCal(){local();render();try{if(store)await store.set(zero?{logs:cal,zero}:{logs:cal})}catch{status("Couldn't save the correction to your account.",'bad')}}
-$('cal').onclick=()=>{const a=num('actual',0),p=putts.at(-1);if(!(a>0)||!p)return;cal=[...cal,Math.log(a/p.raw)].slice(-20);p.d=a;$('fix').hidden=true;saveCal();status(cal.length<4?'Saved '+cal.length+' of 4. Hit the next calibration putt.':'Calibrated from '+cal.length+' putts.')};
+const teach=a=>{const p=putts.at(-1);if(!(a>0)||!p)return;cal=[...cal,Math.log(a/p.raw)].slice(-20);p.d=a;$('fix').hidden=true;saveCal();status(cal.length<4?'Saved '+cal.length+' of 4. Hit the next calibration putt.':'Calibrated from '+cal.length+' putts.')};
+$('cal').onclick=()=>teach(num('actual',0));
+$('near').innerHTML=[[0,'At the hole, or holed it'],[-1,'1 short'],[-2,'2 short'],[-3,'3 short'],[-5,'5 short'],[1,'1 past'],[2,'2 past'],[3,'3 past'],[5,'5 past']].map(([v,t])=>`<button data-v="${v}"${v?'':' class="on main"'}>${t}</button>`).join('');
+$('near').onclick=e=>{const b=e.target.closest('button'),p=putts.at(-1);if(b&&p)p.tg>0?teach(Math.max(.5,p.tg+ +b.dataset.v)):status('Set a target first, or type the measured roll.')};
 $('reset').onclick=()=>{cal=[];saveCal()};
 /* This copy keeps settings and calibration on the phone only. */
 render();
