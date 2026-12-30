@@ -37,7 +37,7 @@ input{font:600 20px Barlow,sans-serif;width:100%;min-height:46px;padding:6px 10p
 #ver{font-size:22px;font-weight:600;min-height:32px}
 .set{display:grid;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.set input,.set select{display:block;margin:0}.set label{font-weight:600;font-size:15px}
 #row{display:flex;gap:10px;flex-wrap:wrap}#row>*{flex:1 1 130px}
-#near button{padding:8px 4px;font-size:15px}#near .on{grid-column:1/-1}
+#fixnote:has(+#fix:not([hidden])){display:none}#near button{padding:8px 4px;font-size:15px}#near .on{grid-column:1/-1}
 h2{font:700 25px/1.1 "Barlow Condensed",sans-serif;margin:6px 0 4px}
 #sum{margin:0;color:var(--soft)}#bars{display:grid;gap:5px;margin-top:8px}
 .b{display:grid;grid-template-columns:64px minmax(0,1fr) 84px;gap:10px;align-items:center;font-weight:600}
@@ -65,6 +65,7 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:5px}
 <label>Stimp<input id="stimp" type="number" inputmode="decimal" min="4" max="16" step="0.1" value="10"></label>
 <label>Best finish past hole (ft)<input id="past" type="number" inputmode="decimal" min="0" max="5" step="0.5" value="1"></label>
 <label>Percent slope<select id="slope"><option value="4">4% uphill, very steep</option><option value="3">3% uphill, steep</option><option value="2">2% uphill</option><option value="1">1% uphill, slight</option><option value="0" selected>0% flat</option><option value="-1">1% downhill, slight</option><option value="-2">2% downhill</option><option value="-3">3% downhill, steep</option><option value="-4">4% downhill, very steep</option></select></label></div>
+<div id="fixnote" class="box"><p style="color:var(--soft)"><b style="color:#fff">Correct meter</b> appears here after each putt.</p></div>
 <div id="fix" class="box" hidden><b>Where did it really finish?</b><div id="near" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"></div><p style="color:var(--soft)">One tap corrects the meter. 4 putts tune it. Or type the measured roll:</p><div class="two"><label>Really rolled (ft)<input id="actual" type="number" inputmode="decimal" min="0.5" max="150" step="0.1"></label><button id="cal">Correct meter</button></div></div>
 <div><button id="lvl" class="main" style="width:100%">Measure slope with this phone</button>
 <div id="lv" hidden style="background:#0a2a17;border-radius:12px;padding:14px 16px;margin-top:10px"><b id="lt" style="font-size:20px;line-height:1.3;display:block"></b><div id="ln" style="font:700 54px/1 'Barlow Condensed',sans-serif;margin:10px 0"></div><p id="lx" style="margin:0 0 12px;color:var(--soft)"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="lb" class="main" style="flex:1 1 150px">Zero this phone</button><button id="lc" style="flex:1 1 100px">Close</button></div></div></div>
@@ -73,7 +74,7 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:5px}
 <div id="row"><button id="guess" aria-pressed="false">Guess first off</button><button id="voice" aria-pressed="true">Voice on</button><button id="again">Find ball again</button></div>
 <p id="aw" style="margin:0;color:var(--soft)">The screen stays on while the camera, beat or a game is running.</p>
 <div><h2>This session</h2><p id="sum">No putts yet.</p><div id="bars"></div></div>
-<div><h2>Calibrate to your green</h2><p style="margin:0 0 10px">This teaches the app how fast your green is. It takes 4 putts.</p><ol><li>Measure a putt to a hole, 10 to 25 feet. Enter it as <b>Target</b>.</li><li>Enter your best guess for <b>Stimp</b>, then tap <b>Measure slope</b>.</li><li>Putt, and wait for the distance.</li><li>Tap where the ball really finished, such as <b>At the hole</b> or <b>2 short</b>.</li><li>Do that 4 times. You are done.</li></ol>
+<div><h2>Calibrate to your green</h2><p style="margin:0 0 10px">This teaches the app how fast your green is. It takes 4 putts.</p><ol><li>Measure a putt to a hole, 10 to 25 feet. Enter it as <b>Target</b>.</li><li>Enter your best guess for <b>Stimp</b>, then tap <b>Measure slope</b>.</li><li>Putt, and wait for the distance.</li><li>A box appears above the yellow slope button. Tap where the ball really finished, such as <b>At the hole</b> or <b>2 short</b>.</li><li>Do that 4 times. You are done.</li></ol>
 <p id="cinfo" style="color:var(--soft)"></p><button id="reset" hidden>Clear correction</button>
 <p style="color:var(--soft)">New green? Tap Clear correction and do 4 more. Keep the same Stimp after you calibrate.</p></div>
 <div><h2>Setup</h2><ol><li>Use a plain white ball. Nothing else goes on the ground.</li><li>Turn the phone on its side and face the ball from across your line, about 4 to 6 feet away.</li><li>Follow the voice until it says it is locked on, then lean the phone on something so it stays still.</li><li>Leave 2 to 4 feet of open ground in the picture on the side you putt toward.</li><li>Putt. For the next one, set a ball down near the same spot and wait for the beep.</li><li>If it circles the wrong thing, tap your ball on the screen.</li></ol></div>
