@@ -50,11 +50,40 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:5px}
 <div id="stage"><video id="v" muted playsinline autoplay></video><canvas id="o" aria-label="Live camera with the ball circled"></canvas>
 <div id="intro"><h1>Live putt meter</h1><p id="ip">Point the phone at your ball from the side. The voice tells you where to put it. Then just putt.</p><button class="main" id="start">Start camera</button></div></div>
 <div id="st" role="status">Camera is off.</div>
-<style>#modes{display:grid;grid-template-columns:1fr 1fr;background:#0a2a17;border-radius:12px;padding:4px;gap:4px}#modes button{border:0;background:none}#modes button[aria-pressed=true]{background:var(--flag);color:#10261a}
+<style>#modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0a2a17;border-radius:12px;padding:4px;gap:4px}#modes button{border:0;background:none;padding:10px 2px;font-size:16px}
+body.away #stage,body.away #st,body.away #pan>:not(#modes):not(.tab):not(#cbar){display:none!important}body.away #app{display:block}
+.tab{display:grid;gap:14px}.tab h2{margin:6px 0 -4px}.sl{font-weight:600;display:block}.sl output{float:right;font:700 24px/1 "Barlow Condensed",sans-serif}.sl input{padding:0;border:0;background:none;accent-color:var(--flag);min-height:40px}
+.tab svg{display:block;width:100%;border-radius:10px}#rclk{max-width:300px;margin:8px auto;touch-action:manipulation;cursor:pointer}.pic{height:auto}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.three button{padding:8px 4px;font-size:15px}.step{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:center;text-align:center;margin-top:8px}.step button{font-size:26px;padding:4px}
+#cards{display:grid;gap:12px}#cards article{background:#0a2a17;border-radius:12px;overflow:hidden}#cards article>div{padding:12px 16px 16px;display:grid;gap:8px}#cards h3{font:700 25px/1.1 "Barlow Condensed",sans-serif;margin:0}#cards p{margin:0}#coach ol{margin:0}
+#cbs>div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff2b;padding:8px 0}
+@media(min-width:640px){#cards{grid-template-columns:1fr 1fr}}
+#modes button[aria-pressed=true]{background:var(--flag);color:#10261a}
 .box{background:#0a2a17;border-radius:12px;padding:14px 16px;display:grid;gap:12px}.box p{margin:0}.big{font:700 44px/1 "Barlow Condensed",sans-serif}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}.two label{font-weight:600;font-size:15px}.two input,.two select{display:block;margin:0}
 #guess[aria-pressed=true],#beat[aria-pressed=true]{background:var(--flag);color:#10261a}</style>
 <div id="pan">
-<div id="modes" role="group" aria-label="Mode"><button id="mp" aria-pressed="true">Practice</button><button id="mg" aria-pressed="false">Game</button></div>
+<div id="modes" role="group" aria-label="Section"><button id="mp" aria-pressed="true">Practice</button><button id="mg" aria-pressed="false">Game</button><button id="mr" aria-pressed="false">Read</button><button id="mc" aria-pressed="false">Coach</button></div>
+<div id="cbar" class="box" hidden><b id="cbt"></b><button id="cbb" class="main">Back to coach</button></div>
+<section id="read" class="tab" hidden>
+<div class="box" style="position:sticky;top:0;z-index:2;gap:6px;box-shadow:0 6px 14px #0006"><div id="rbig" class="big"></div><p id="rsub"></p></div>
+<div class="box"><b>From above</b><svg id="rtop" role="img" aria-label="The putt from above, with high side at 12 o'clock"></svg><p style="color:var(--soft)">12 is the high side. The dashed line is where you start the ball. The solid line is how it rolls.</p></div>
+<div class="box"><b>What you see behind the ball</b><svg id="rcup" role="img" aria-label="The hole and your aim spot, to scale"></svg></div>
+<div class="box"><b>Your putt</b>
+<label class="sl">Distance <output id="rdo"></output><input id="rd" type="range" min="2" max="60" step="1" value="10"></label>
+<label class="sl">Slope <output id="rso"></output><input id="rs" type="range" min="0" max="6" step="0.5" value="2"></label>
+<div><b>Where is your ball?</b><svg id="rclk" role="group" aria-label="Clock around the hole. Tap your ball's position."></svg><p style="color:var(--soft)">Stand below the hole looking straight uphill. That is 6 o'clock. The ball's hour is where it sits around the hole.</p></div></div>
+<div id="lvread"></div>
+<div class="two"><button id="rsay">Say the read</button><button id="rput">Practice this putt</button></div>
+<p style="color:var(--soft);margin:0">Uses your Stimp of <b id="rst"></b> from the Practice tab. A read is a starting point. If putts keep missing low, add slope.</p>
+</section>
+<section id="coach" class="tab" hidden>
+<div id="ses" class="box"><div class="big" id="cn">15-minute session</div><p id="cw">The voice takes you through four short drills.</p><svg id="cpic" class="pic" hidden role="img" aria-label="Drill picture"></svg><ol id="cst" hidden></ol><div id="ctm" class="big" hidden></div>
+<div id="cfo"><b>What costs you more strokes?</b><div class="three" id="fo"><button data-f="short">Short putts</button><button data-f="bal" class="main">Both</button><button data-f="long">Long putts</button></div></div>
+<div id="csc" hidden><b id="cq"></b><div class="step"><button id="cm" aria-label="Less">−</button><output id="cv" class="big">0</output><button id="cp" aria-label="More">+</button></div></div>
+<button id="cgo" class="main">Start session</button><button id="cx" hidden>Stop</button></div>
+<h2>Drills and games</h2><div id="cards"></div>
+<h2>Your progress</h2><p id="cpr" style="margin:0;color:var(--soft)"></p><div id="cbs"></div>
+</section>
 <div id="game" class="box" hidden><p id="gt" style="font-weight:600">10 putts. A new distance every time.</p><div class="big" id="gd">Up to 30 points</div>
 <p id="gr" style="color:var(--soft)">3 points for a good putt, 2 if you miss it by 10% or less, 1 for 20% or less.</p>
 <div class="two" id="gs"><label>Shortest (ft)<input id="gmin" type="number" inputmode="numeric" min="3" max="80" value="10"></label><label>Longest (ft)<input id="gmax" type="number" inputmode="numeric" min="5" max="90" value="40"></label></div>
@@ -67,8 +96,8 @@ ol{margin:0;padding-left:20px}ol li{margin-bottom:5px}
 <label>Percent slope<select id="slope"><option value="4">4% uphill, very steep</option><option value="3">3% uphill, steep</option><option value="2">2% uphill</option><option value="1">1% uphill, slight</option><option value="0" selected>0% flat</option><option value="-1">1% downhill, slight</option><option value="-2">2% downhill</option><option value="-3">3% downhill, steep</option><option value="-4">4% downhill, very steep</option></select></label></div>
 <div id="fixnote" class="box"><p style="color:var(--soft)"><b style="color:#fff">Correct meter</b> appears here after each putt.</p></div>
 <div id="fix" class="box" hidden><b>Where did it really finish?</b><div id="near" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"></div><p style="color:var(--soft)">One tap corrects the meter. 4 putts tune it. Or type the measured roll:</p><div class="two"><label>Really rolled (ft)<input id="actual" type="number" inputmode="decimal" min="0.5" max="150" step="0.1"></label><button id="cal">Correct meter</button></div></div>
-<div><button id="lvl" class="main" style="width:100%">Measure slope with this phone</button>
-<div id="lv" hidden style="background:#0a2a17;border-radius:12px;padding:14px 16px;margin-top:10px"><b id="lt" style="font-size:20px;line-height:1.3;display:block"></b><div id="ln" style="font:700 54px/1 'Barlow Condensed',sans-serif;margin:10px 0"></div><p id="lx" style="margin:0 0 12px;color:var(--soft)"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="lb" class="main" style="flex:1 1 150px">Zero this phone</button><button id="lc" style="flex:1 1 100px">Close</button></div></div></div>
+<div id="lvhome"><div id="lvbox"><button id="lvl" class="main" style="width:100%">Measure slope with this phone</button>
+<div id="lv" hidden style="background:#0a2a17;border-radius:12px;padding:14px 16px;margin-top:10px"><b id="lt" style="font-size:20px;line-height:1.3;display:block"></b><div id="ln" style="font:700 54px/1 'Barlow Condensed',sans-serif;margin:10px 0"></div><p id="lx" style="margin:0 0 12px;color:var(--soft)"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="lb" class="main" style="flex:1 1 150px">Zero this phone</button><button id="lc" style="flex:1 1 100px">Close</button></div></div></div></div>
 <div class="box"><div class="two"><button id="beat" aria-pressed="false">Tempo beat off</button><label>Beat speed<select id="bpm"><option value="0.47">Quick</option><option value="0.53">Medium quick</option><option value="0.6" selected>Tour average</option><option value="0.67">Smooth</option><option value="0.73">Slow</option></select></label></div>
 <p style="color:var(--soft)">Low tone: start back. Middle tone: start forward. High tone: hit the ball. Keep the same beat on every length.</p></div>
 <div id="row"><button id="guess" aria-pressed="false">Guess first off</button><button id="voice" aria-pressed="true">Voice on</button><button id="again">Find ball again</button></div>
@@ -92,7 +121,7 @@ function status(t,c=''){hold=c==='bad'?performance.now()+3000:0;$('st').textCont
 /* Directions are spoken only once the problem has lasted, and rarely after the first lock, so they never talk over your stroke. */
 let quiet=0,cueKey='',cueFrom=0,locks=0,buf=[],gaps=[],homeT=0,bgT=0,lastReady=-99,why='';
 let sloping=false;
-function cue(t){if(sloping)return;const n=performance.now()/1000;if(performance.now()<hold)return;if(t!==cueKey){cueKey=t;cueFrom=n}if(n-cueFrom<(locks?8:1.6)||n<quiet)return;if($('st').textContent!==t)status(t);if(t===lastCue?n-cueT>14:n-cueT>3){lastCue=t;cueT=n;say(t)}}
+function cue(t){if(sloping||tab==='read'||tab==='coach')return;const n=performance.now()/1000;if(performance.now()<hold)return;if(t!==cueKey){cueKey=t;cueFrom=n}if(n-cueFrom<(locks?8:1.6)||n<quiet)return;if($('st').textContent!==t)status(t);if(t===lastCue?n-cueT>14:n-cueT>3){lastCue=t;cueT=n;say(t)}}
 
 /* ---------- finding the ball ---------- */
 const mk=document.createElement('canvas'),mx=mk.getContext('2d',{willReadFrequently:true});
@@ -173,7 +202,7 @@ function paint(){const id=loop;beat=performance.now();const f=()=>{if(id!==loop|
 function fresh(m='find'){mode=m;buf=[];home=null;bg=null;cand=null;hits=0;rs=[];pts=[];lost=0}
 function view(c){const W=v.videoWidth,H=v.videoHeight,p=2*c.r/BALL,room=Math.max(W>H?Math.max(c.x,W-c.x):Math.max(c.y,H-c.y))/p,e=1.6*p;
  if(c.r<6.5)return'Move closer to the ball.';if(room<16||c.r>Math.max(W,H)*.0165)return'Move back a little.';if(c.x<e||c.y<e||c.x>W-e||c.y>H-e)return'Move the ball away from the edge of the picture.';return''}
-function tick(t,dt){if(sloping)return;
+function tick(t,dt){if(sloping||tab==='read'||tab==='coach')return;
  if(mode==='find'){if(t-scanT<.15&&t>=scanT)return;scanT=t;const{best:c,lum}=search();
   if(!c){hits=0;cand=null;if(t-oddT>1.2||t<oddT)cue(lum<38?'It is too dark here. Add some light.':'Looking for the ball. Point the phone at it.');return}
   oddT=t;const w=view(c);if(w){hits=0;cand=c;cue(w);return}
@@ -223,7 +252,7 @@ const spoken=(d,t)=>{if(!(t>0))return'';const m=d-t,g=grade(d,t),a=f1(Math.abs(m
 let guess=false,held=0,game=null,games=[],oldTarget=null;
 /* With Guess first on, the number stays hidden for a few seconds. */
 function arrive(p){if(!guess)return reveal(p);$('fix').hidden=true;$('num').textContent='?';$('ver').textContent='Say your guess out loud.';say('Your guess?');clearTimeout(held);held=setTimeout(()=>{held=0;reveal(p)},4500)}
-function reveal(p){putts.push(p);$('fix').hidden=false;$('actual').value='';render();say(f1(p.d)+' feet. '+spoken(p.d,p.tg)+(game?play(p):''))}
+function reveal(p){putts.push(p);$('fix').hidden=false;$('actual').value='';render();say(f1(p.d)+' feet. '+spoken(p.d,p.tg)+(game?play(p):grp?groupHit(p):''))}
 function hail(first){if(held)return;const t=game?' '+game.t+' feet.':'';say(first?'Locked on.'+(t||' Go ahead and putt.'):'Ready.'+t)}
 function points(p){if(grade(p.d,p.tg)==='good')return 3;const m=p.d-p.tg,b=Math.max(0,num('past',1)),e=m<0?-m:m-b-1;return e<=p.tg*.1?2:e<=p.tg*.2?1:0}
 function deal(){const a=Math.round(Math.min(num('gmin',10),num('gmax',40))),b=Math.max(a+1,Math.round(Math.max(num('gmin',10),num('gmax',40)))),far=Math.min(5,(b-a)/3),l=game.t;let t;do t=a+Math.floor(Math.random()*(b-a+1));while(l&&Math.abs(t-l)<far);game.t=t;$('target').value=t}
@@ -235,8 +264,86 @@ function play(p){const k=points(p);game.s+=k;game.l.push(p);if(game.l.length<10)
 function endGame(){game=null;if(oldTarget!==null)$('target').value=oldTarget;oldTarget=null;board()}
 function keepGames(){local();try{if(logs)logs.doc('games').set({kind:'games',list:games}).catch(()=>{})}catch{}}
 $('gb').onclick=()=>{if(game){endGame();$('gt').textContent='Game ended.';return}clearTimeout(held);held=0;oldTarget=$('target').value;game={s:0,l:[],t:0};$('gr').textContent='Finish at the hole or just past it for 3 points.';deal();board();wake();say('Putt one. '+game.t+' feet.')};
-const setMode=g=>{if(!g&&game)endGame();$('game').hidden=!g;$('mp').setAttribute('aria-pressed',!g);$('mg').setAttribute('aria-pressed',g);board()};
-$('mp').onclick=()=>setMode(false);$('mg').onclick=()=>setMode(true);
+/* ---------- green reading: clock, zero break line, aim spot ---------- */
+/* Rolls the ball backward from the hole, arriving with enough pace to finish "Best finish past hole" beyond it, until it reaches the ball's distance at the ball's clock position. Up the slope is +y. */
+function readPutt(D,c,S,st,past){const ar=VS*VS/(2*st*FT),ag=5/7*9.81*S/100,d=D*FT,tc=c*Math.PI/6,wrap=a=>{a%=2*Math.PI;return a>Math.PI?a-2*Math.PI:a<-Math.PI?a+2*Math.PI:a};
+ const back=(psi,keep)=>{const ae=Math.max(.12,ar+ag*Math.cos(psi)),v=Math.sqrt(2*ae*past*FT);let x=0,y=0,vx=v*Math.sin(psi),vy=v*Math.cos(psi);const dt=.004,P=keep?[[0,0]]:null;
+  for(let i=0;i<9000;i++){const s=Math.hypot(vx,vy);if(s<.02)return null;const wx=vx+ar*vx/s*dt,wy=vy+ar*vy/s*dt+ag*dt,nx=x-(vx+wx)/2*dt,ny=y-(vy+wy)/2*dt;if(keep&&i%12===0)P.push([nx,ny]);if(Math.hypot(nx,ny)>=d){if(keep)P.push([nx,ny]);return{x:nx,y:ny,vx:wx,vy:wy,P}}x=nx;y=ny;vx=wx;vy=wy}return null};
+ const f=p=>{const r=back(p);return r?wrap(Math.atan2(r.x,r.y)-tc):null};let a=tc+Math.PI,fa=f(a);if(fa===null)return null;let b=a-fa,fb;
+ for(let i=0;i<30;i++){fb=f(b);if(fb===null)return null;if(Math.abs(fb)<1e-5||fb===fa)break;[a,b,fa]=[b,b-fb*(b-a)/(fb-fa),fb]}
+ const r=back(b,true),s=Math.hypot(r.vx,r.vy),fx=-r.x/d,fy=-r.y/d,ux=r.vx/s,uy=r.vy/s,k=d/(ux*fx+uy*fy),px=r.x+ux*k,py=r.y+uy*k;
+ return{off:(px*fy-py*fx)/IN,zbl:Math.abs(ux)>.05?(r.y-r.x*uy/ux)/IN:null,plays:Math.max(.5,s*s/(2*ar)/FT-past),path:r.P,ball:[r.x,r.y],aim:[px,py]}}
+let clock=4,tilt=null,rd=null;
+const along=()=>-num('rs',0)*Math.cos(clock*Math.PI/6),hour=h=>{const w=Math.floor(h)||12;return h%1?w+':30':w+" o'clock"};
+function words(r){const n=Math.abs(r.off),e=n<1.2?'Aim at the center of the hole.':`Aim ${Math.round(n)} inches ${r.off>0?'right':'left'}`+(n<=2.6?', still inside the cup.':'.'),D=num('rd',10),p=Math.round(r.plays);return[e,Math.abs(r.plays-D)<.6?`Hit it like ${D} feet.`:`It is ${D} feet, but hit it like ${p}.`]}
+function drawRead(){const D=num('rd',10),S=num('rs',2),st=Math.max(4,num('stimp',10)),past=Math.max(.25,num('past',1));$('rdo').textContent=D+' ft';$('rso').textContent=S+'%';$('rst').textContent=st;drawClock();
+ const r=rd=readPutt(D,clock,S,st,past);if(!r){$('rbig').textContent='Too steep';$('rsub').textContent='At this slope and green speed the ball will not stop near the hole. Check the slope.';$('rtop').innerHTML=$('rcup').innerHTML='';return}
+ const n=Math.abs(r.off),w=words(r);$('rbig').textContent=n<1.2?'Straight':`${Math.round(n)} in ${r.off>0?'right':'left'}`;$('rsub').textContent=`${w[1]} ${n<1.2?'Center of the hole.':`About ${(n/4.25).toFixed(1)} cups from the center.`}${r.zbl&&n>=1.2?` Aim spot is ${Math.round(r.zbl)} in up the zero break line.`:''}`;
+ {/* from above, true to scale: only the hole is drawn larger on long putts */
+ const s=$('rtop'),W=Math.max(280,s.clientWidth||340),pts=[...r.path,r.ball,[0,0],r.zbl&&n>=1.2?[0,r.zbl*IN]:[0,0]],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),m=D*FT*.13,x0=Math.min(...xs)-m,x1=Math.max(...xs)+m,y0=Math.min(...ys)-m,y1=Math.max(...ys)+m,bw=x1-x0,bh=y1-y0,H=Math.max(210,Math.min(340,W*bh/bw)),k=Math.min((W-50)/bw,(H-50)/bh),X=x=>W/2+(x-(x0+x1)/2)*k,Y=y=>H/2-(y-(y0+y1)/2)*k;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);const hr=Math.max(6,2.125*IN*k),B=r.ball,ex=r.zbl&&n>=1.2?[0,r.zbl*IN]:[0,0];let g=`<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c9a5c"/><stop offset="1" stop-color="#17582f"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd21f"/></marker></defs><rect width="${W}" height="${H}" fill="url(#hs)"/>`;
+ g+=`<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="3 6"/>`;const side=X(0)>W/2?1:-1,ta=side>0?'end':'start',lx=X(0)-side*12;
+ g+=`<text x="${lx}" y="18" fill="#fff" font-size="14" text-anchor="${ta}">High side, 12</text><text x="${lx}" y="${H-9}" fill="#fff" font-size="14" text-anchor="${ta}">Low side, 6</text>`;
+ g+=`<polyline points="${r.path.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="${X(0)}" cy="${Y(0)}" r="${hr}" fill="#07180d" stroke="#fff" stroke-width="1.5"/>`;
+ if(n>=1.2)g+=`<line x1="${X(B[0])}" y1="${Y(B[1])}" x2="${X(ex[0])}" y2="${Y(ex[1])}" stroke="#ffd21f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ar)"/>`;
+ g+=`<circle cx="${X(B[0])}" cy="${Y(B[1])}" r="8" fill="#fff" stroke="#10261a" stroke-width="1.5"/>`;s.innerHTML=g}
+ {/* looking at the hole, true to scale with a 4.25 inch cup */
+ const s=$('rcup'),W=Math.max(280,s.clientWidth||340),H=190,span=Math.max(9,n*1.25+5),k=(W/2-20)/span,cx=W/2-Math.sign(r.off)*Math.max(0,n-4)*k*.45,ax=cx+r.off*k,cr=2.125*k,gy=128;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let g=`<rect width="${W}" height="${H}" fill="#1d6b3b"/><rect width="${W}" height="${gy-34}" fill="#2f8a50"/><ellipse cx="${cx}" cy="${gy}" rx="${cr}" ry="${Math.max(3,cr*.36)}" fill="#07180d" stroke="#fff" stroke-width="1.5"/><path d="M${cx} ${gy}V22" stroke="#fff" stroke-width="3"/><path d="M${cx} 22h${r.off>0?-34:34}l${r.off>0?9:-9} 11l${r.off>0?-9:9} 11h${r.off>0?34:-34}z" fill="#e5484d"/>`;
+ g+=`<path d="M${ax-8} ${gy-8}L${ax+8} ${gy+8}M${ax+8} ${gy-8}L${ax-8} ${gy+8}" stroke="#ffd21f" stroke-width="4.5" stroke-linecap="round"/>`;
+ if(n>=1.2)g+=`<path d="M${cx} ${gy+22}V${gy+34}M${ax} ${gy+22}V${gy+34}M${cx} ${gy+28}H${ax}" stroke="#ffd21f" stroke-width="2"/>`;
+ g+=`<text x="${n<1.2?cx:Math.max(74,Math.min(W-74,(cx+ax)/2))}" y="${gy+53}" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">${n<1.2?'Aim here':`${Math.round(n)} in ${r.off>0?'right':'left'} of center`}</text>`;s.innerHTML=g}}
+function drawClock(){let g='<circle cx="150" cy="150" r="140" fill="#1d6b3b"/><path d="M150 14V286" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 6"/><circle cx="150" cy="150" r="15" fill="#07180d" stroke="#fff" stroke-width="2"/><path d="M150 108V74M150 66l-7 12h14z" stroke="#fff" fill="#fff" stroke-width="2"/><text x="164" y="92" fill="#fff" font-size="14">Uphill</text>';
+ for(let h=1;h<=12;h++){const a=h*Math.PI/6,x=150+116*Math.sin(a),y=150-116*Math.cos(a),on=h===(clock||12);g+=`<circle cx="${x}" cy="${y}" r="21" fill="${on?'#ffd21f':'#0a2a17'}"/><text x="${x}" y="${y+6}" fill="${on?'#10261a':'#fff'}" font-size="18" font-weight="600" text-anchor="middle">${h}</text>`}
+ if(clock%1){const a=clock*Math.PI/6;g+=`<circle cx="${150+116*Math.sin(a)}" cy="${150-116*Math.cos(a)}" r="13" fill="#ffd21f"/>`}$('rclk').setAttribute('viewBox','0 0 300 300');$('rclk').innerHTML=g}
+$('rclk').onclick=e=>{const b=$('rclk').getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;if(Math.hypot(x,y)<b.width*.14)return;clock=(Math.round(Math.atan2(x,-y)/(Math.PI/6))+12)%12||12;drawRead();local()};
+for(const k of['rd','rs'])$(k).addEventListener('input',drawRead);
+$('rsay').onclick=()=>say(rd?words(rd).join(' '):'That is too steep to read.');
+/* One tilt reading along the line gives both the total slope and the clock position. */
+function tilted(up,sd){tilt={up,sd};if(tab!=='read')return;const S=Math.hypot(up,sd);$('rs').value=Math.min(6,Math.round(S*2)/2);if(S>.4){const u=Math.atan2(-sd,up);clock=Math.round(((Math.PI-u)/(Math.PI/6))*2)/2%12||12}drawRead();local();lines(`Slope ${S.toFixed(1)}%, ball at ${hour(clock)}`,'Set the distance and read your putt.'+(zero?'':' Zero this phone once so the camera bump does not add to the slope.'),zero?'Measure again':'Zero this phone')}
+$('rput').onclick=()=>{$('target').value=num('rd',10);setSlope(along());local();render();setTab('practice');status(mode==='off'?'Target and slope are set. Start the camera.':'Target and slope are set.');scrollTo(0,0)};
+/* ---------- coach ---------- */
+const turf='<rect width="320" height="150" fill="#1d6b3b"/>',hole=(x,y,r=9)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.72}" fill="#07180d" stroke="#fff" stroke-width="1.5"/>`,bal=(x,y,o=1)=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff" opacity="${o}"/>`,tee=(x,y)=>`<path d="M${x-5} ${y-14}h10l-4 5v12l-1 3-1-3v-12z" fill="#ff8a3d"/>`,tx=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" fill="#fff" font-size="14" text-anchor="${a}">${t}</text>`,ln=(a,b,c,d,s='#fff',q='6 6')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${s}" stroke-width="2.5" stroke-dasharray="${q}" fill="none"/>`;
+const flag=(x,y)=>`<path d="M${x} ${y}V${y-46}" stroke="#fff" stroke-width="2.5"/><path d="M${x} ${y-46}l24 8-24 8z" fill="#ffd21f"/>`;
+const DR={
+gate:{n:'Gate',w:'Starts the ball on line',m:4,s:['Set two tees a little wider than the ball, 1 foot in front of it.','Putt from 5 feet on a straight line.','Hit 20 putts. Count the ones that go through clean.'],q:'How many of 20 went through?',top:20,p:turf+ln(58,75,268,75)+bal(48,75)+tee(116,64)+tee(116,104)+hole(276,75)+tx(116,132,'1 ft')+tx(276,106,'5 ft')},
+clock:{n:'Around the clock',w:'Makes short putts automatic',m:4,s:['Put balls at 3, 6, 9 and 12, each 3 feet from the hole.','Make all four, then move back to 4 feet, then 5.','Miss one and your streak starts over.'],q:'Longest streak without a miss?',top:99,p:turf+hole(160,75)+[[160,20,'12'],[238,75,'3'],[160,130,'6'],[82,75,'9']].map(([x,y,t])=>ln(x,y,160+(x-160)*.2,75+(y-75)*.28)+bal(x,y)+tx(x+(t==='9'?-22:20),y+5,t)).join('')},
+ladder:{n:'Ladder',w:'Builds feel for longer putts',m:5,s:['Putt to 10 feet, then 20, 30 and 40.','Each ball has to finish past the last one, but by less than 5 feet.','Miss and start again at 10.'],q:'Most rungs in a row?',top:99,p:turf+bal(26,75)+[[90,'10'],[155,'20'],[220,'30'],[285,'40']].map(([x,t],i)=>`<path d="M${x} 34V112" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`+bal(x+13,75,.45+i*.18)+tx(x,132,t+' ft')).join('')},
+draw:{n:'Drawback',w:'Pressure on the second putt',m:8,s:['Play 9 holes from 20 to 30 feet.','If your first putt misses, pull the ball back one putter length.','Then hole it out. Par is 18.'],q:'Total putts for 9 holes?',top:60,low:1,def:18,p:turf+hole(120,75)+flag(120,70)+bal(172,75,.5)+bal(256,75)+`<path d="M182 60Q214 34 248 60" fill="none" stroke="#ffd21f" stroke-width="3"/><path d="M252 65l-12-3 8-9z" fill="#ffd21f"/>`+tx(214,34,'One putter length')+ln(246,75,132,75)},
+two:{n:'Two-putt test',w:'Stops three-putts',m:6,s:['Drop 10 balls from 30 to 40 feet, one at a time.','Try to leave the first putt inside a 3 foot circle.','Finish every one.'],q:'How many of 10 took two putts or fewer?',top:10,p:turf+`<ellipse cx="236" cy="75" rx="58" ry="44" fill="#ffd21f" fill-opacity=".22" stroke="#ffd21f" stroke-width="2"/>`+hole(236,75)+bal(30,75)+ln(42,75,196,82)+bal(208,86,.8)+tx(236,136,'3 ft circle')},
+group:{n:'Tight group',w:'Same stroke, same distance',meter:1,s:['The camera has to be running.','Hit 5 putts to the same target.','The app scores how close together they finish. Lower is better.'],low:1,p:turf+bal(26,75)+ln(40,75,196,75)+[[214,62],[226,84],[238,70],[246,88],[256,66]].map(([x,y])=>bal(x,y)).join('')+`<ellipse cx="236" cy="75" rx="42" ry="34" fill="none" stroke="#ffd21f" stroke-width="2.5"/>`+tx(236,132,'How tight?')},
+dist:{n:'Guess the distance',w:'Trains your speed',m:4,meter:1,hide:1,s:['The camera has to be running.','Change the target every putt.','Say your guess before the app tells you.']},
+play:{n:'Finish with a game',w:'Makes it count',m:3,meter:1,hide:1,s:['Tap Start game. Ten putts, a new distance each time.','Go through your full routine on every one.']}};
+const PLAN={bal:{gate:4,clock:4,dist:4,play:3},short:{gate:5,clock:6,dist:2,play:2},long:{gate:2,clock:3,ladder:4,dist:3,play:3}};
+let tab='practice',ses=null,grp=null,focus='bal',coach={best:{},log:[]};
+function keepCoach(){local();try{if(logs)logs.doc('coach').set({kind:'coach',best:coach.best,log:coach.log.slice(-100)}).catch(()=>{})}catch{}}
+function score(id,v){const b=coach.best[id],d=DR[id],best=b==null||(d.low?v<b:v>b);if(best)coach.best[id]=v;coach.log=[...coach.log,{at:Date.now(),id,v}].slice(-100);keepCoach();progress();return best&&b!=null}
+const shown=(id,v)=>id==='group'?f1(v)+' ft':String(v);
+function progress(){const ids=Object.keys(DR).filter(k=>coach.best[k]!=null),n=coach.log.filter(l=>l.id==='session').length;$('cpr').textContent=ids.length||n?`${n} full session${n===1?'':'s'} done.`:'Your best scores show here once you finish a drill.';$('cbs').innerHTML=ids.map(k=>{const l=coach.log.filter(q=>q.id===k).slice(-3).map(q=>shown(k,+q.v));return`<div><b>${DR[k].n}</b><span>Best ${shown(k,+coach.best[k])}${l.length>1?' · last '+l.join(', '):''}</span></div>`}).join('')}
+$('cards').innerHTML=Object.entries(DR).filter(([,d])=>!d.hide).map(([k,d])=>`<article><svg viewBox="0 0 320 150" role="img" aria-label="${d.n} drill">${d.p}</svg><div><h3>${d.n}</h3><p style="color:var(--soft)">${d.w}</p><ol>${d.s.map(x=>`<li>${x}</li>`).join('')}</ol><button data-d="${k}">${d.meter?'Start with the camera':'Start, '+d.m+' minutes'}</button></div></article>`).join('');
+$('cards').onclick=e=>{const k=e.target.closest('button')?.dataset.d;if(!k)return;if(k==='group'){grp=[];setTab('practice');scrollTo(0,0);status('Tight group: hit 5 putts to '+num('target',10)+' feet.');say('Tight group. Hit five putts to '+num('target',10)+' feet.');return}begin([[k,DR[k].m]],false)};
+$('fo').onclick=e=>{const f=e.target.closest('button')?.dataset.f;if(!f)return;focus=f;for(const b of $('fo').children)b.classList.toggle('main',b.dataset.f===f);local()};
+function begin(list,full){wake();ses={list,full,i:-1,from:0};stage()}
+/* Moves to the next drill: picture, steps, timer. */
+function stage(){ses.i++;const it=ses.list[ses.i];if(!it){const f=ses.full;ses=null;if(f){coach.log=[...coach.log,{at:Date.now(),id:'session',v:1}].slice(-100);keepCoach();progress()}idle();$('cn').textContent=f?'Session done':'Drill done';$('cw').textContent=f?'Nice work. Three of these a week is a good pace.':'Your scores are below.';say(f?'Session done. Nice work.':'Drill done.');return}
+ const[k,m]=it,d=DR[k];ses.k=k;ses.end=performance.now()+m*6e4;ses.half=ses.end-m*3e4;ses.from=putts.length;ses.done=false;$('cn').textContent=d.n;$('cw').textContent=ses.full?`Drill ${ses.i+1} of ${ses.list.length}. ${d.w}.`:d.w+'.';$('cfo').hidden=true;$('cpic').toggleAttribute('hidden',!d.p);if(d.p){$('cpic').setAttribute('viewBox','0 0 320 150');$('cpic').innerHTML=d.p}$('cst').hidden=false;$('cst').innerHTML=d.s.map(x=>`<li>${x}</li>`).join('');$('ctm').hidden=false;$('csc').hidden=true;$('cx').hidden=false;$('cgo').textContent=d.meter?'Go to the camera':'Done, next';
+ if(tab!=='coach')setTab('coach');if(k==='dist'&&!guess)$('guess').click();say(`${d.n}. ${d.s.join(' ')} ${m} minutes. Go.`);clockTick();awake();scrollTo(0,0)}
+function clockTick(){if(!ses||ses.done)return;const left=Math.max(0,ses.end-performance.now()),t=Math.floor(left/6e4)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');$('ctm').textContent=t;$('cbt').textContent=DR[ses.k].n+'  '+t;if(ses.half&&performance.now()>ses.half){ses.half=0;say('Halfway.')}if(!left)over(true)}
+setInterval(clockTick,400);
+/* Time is up or the player moved on: ask for a score, or take it from the camera. */
+function over(timed){if(!ses||ses.done)return;ses.done=true;const k=ses.k,d=DR[k];if(timed)beep();$('ctm').hidden=true;if(tab!=='coach')setTab('coach');if(d.q){$('csc').hidden=false;$('cq').textContent=d.q;$('cv').textContent=d.def??coach.best[k]??Math.min(10,d.top);ses.set=false;$('cgo').textContent='Skip score';say((timed?'Time. ':'')+d.q);return}
+ const l=putts.slice(ses.from).filter(p=>p.tg>0);if(k==='dist'&&guess)$('guess').click();if(timed)say('Time.'+(l.length?` ${l.filter(p=>grade(p.d,p.tg)==='good').length} good putts out of ${l.length}.`:''));setTimeout(()=>ses&&stage(),timed?3500:0)}
+function idle(){$('cn').textContent='15-minute session';$('cw').textContent='The voice takes you through four short drills.';$('cfo').hidden=false;for(const i of['cpic','cst','ctm','csc','cx'])$(i).toggleAttribute('hidden',true);$('cgo').textContent='Start session';$('cbar').hidden=true;awake()}
+$('cgo').onclick=()=>{if(!ses)return begin(Object.entries(PLAN[focus]),true);const d=DR[ses.k];if(ses.done){if(d.q&&ses.set){const top=score(ses.k,+$('cv').textContent);if(top)$('cw').textContent='New best!'}return stage()}if(d.meter){setTab(ses.k==='play'?'game':'practice');scrollTo(0,0);return}over(false)};
+$('cx').onclick=()=>{if(ses?.k==='dist'&&guess)$('guess').click();ses=null;idle()};
+for(const[i,s]of[['cm',-1],['cp',1]])$(i).onclick=()=>{if(ses){ses.set=true;$('cgo').textContent='Save, next'}$('cv').textContent=Math.max(0,Math.min(DR[ses?.k]?.top??99,+$('cv').textContent+s))};
+$('cbb').onclick=()=>{if(ses&&!ses.done&&DR[ses.k].meter)over(false);else setTab('coach')};
+function groupHit(p){grp.push(p.d);if(grp.length<5)return` ${5-grp.length} to go.`;const a=grp.reduce((x,y)=>x+y,0)/5,v=+(Math.max(...grp)-Math.min(...grp)).toFixed(1);grp=null;const top=score('group',v);status(`Group: ${v} ft from shortest to longest.`);return` Group finished. ${v} feet from shortest to longest. ${top?'New best! ':''}Your average was ${f1(a)} feet.`}
+/* ---------- tabs ---------- */
+function setTab(t){const was=tab;tab=t;if(game&&t!=='game')endGame();if(grp&&t!=='practice')grp=null;const away=t==='read'||t==='coach';document.body.classList.toggle('away',away);$('read').hidden=t!=='read';$('coach').hidden=t!=='coach';$('game').hidden=t!=='game';for(const[i,k]of[['mp','practice'],['mg','game'],['mr','read'],['mc','coach']])$(i).setAttribute('aria-pressed',k===t);
+ if(was!==t){endLevel();$('lv').hidden=true}if(t==='read')$('lvread').append($('lvbox'));else if($('lvbox').parentNode!==$('lvhome'))$('lvhome').append($('lvbox'));$('cbar').hidden=!ses||t==='coach';$('cbb').textContent=ses&&DR[ses.k].meter?'Done, next':'Back to coach';board();if(t==='read')drawRead();if((was==='read'||was==='coach')&&!away&&mode!=='off'){quiet=performance.now()/1000+4;fresh()}}
+$('mp').onclick=()=>setTab('practice');$('mg').onclick=()=>setTab('game');$('mr').onclick=()=>setTab('read');$('mc').onclick=()=>setTab('coach');
+new ResizeObserver(()=>{if(tab==='read')drawRead()}).observe($('pan'));
 $('guess').onclick=()=>{guess=!guess;$('guess').textContent='Guess first '+(guess?'on':'off');$('guess').setAttribute('aria-pressed',guess);local()};
 /* ---------- tempo beat ---------- */
 /* Back takes twice as long as forward. The beat waits for the ball to be ready while the camera is on, and stays quiet under the voice. */
@@ -276,7 +383,7 @@ function stop(t){stream?.getTracks().forEach(x=>x.stop());stream=null;mode='off'
 /* ---------- keeping the screen on ---------- */
 /* Uses the browser's own request; where that is refused, a tiny silent clip playing in a loop does the same job. */
 let lock=null,nap=null,wasOn=false,starting=false;
-async function awake(force){if(!force&&!starting&&mode==='off'&&!beatOn&&!game&&!sloping){lock?.release().catch(()=>{});lock=null;nap?.pause();return}
+async function awake(force){if(!force&&!starting&&mode==='off'&&!beatOn&&!game&&!sloping&&!ses){lock?.release().catch(()=>{});lock=null;nap?.pause();return}
  if(document.hidden||lock&&!lock.released||nap&&!nap.paused)return;const ok='The screen stays on while the camera, beat or a game is running.';
  try{lock=await navigator.wakeLock.request('screen');$('aw').textContent=ok;return}catch{}
  try{if(!nap){nap=document.createElement('video');nap.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(NAP),c=>c.charCodeAt(0))],{type:'video/mp4'}));nap.loop=true;nap.setAttribute('playsinline','');nap.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.02;pointer-events:none';document.body.append(nap)}
@@ -311,8 +418,9 @@ async function measureSlope(){const z=zero||{b:0,g:0};let at=0;
   $('ln').textContent=slopeText(pct(b));$('lt').textContent='Percent slope. Let go of the phone…';
   if(span(w,'b')>.7||span(w,'g')>.7||w.length<5){at=0;return}if(!at)at=t;if(t-at<1)return;
   const x=Math.round(pct(mid(w,'b')-z.b)*10)/10,sd=pct(mid(w,'g')-z.g);endLevel();beep();if(Math.abs(x)>9){lines('That looks too steep to be right.','Lay it flat on the grass and try again.','Measure again');$('lb').onclick=measureSlope;return}
-  setSlope(x);local();render();$('ln').textContent=slopeText(x);const br=Math.abs(sd)<.5?'Little or no side tilt.':`Side tilt ${Math.abs(sd).toFixed(1)}%: expect it to break ${sd>0?'right':'left'}.`;
+  if(tab!=='read'){setSlope(x);local();render()}$('ln').textContent=slopeText(x);const br=Math.abs(sd)<.5?'Little or no side tilt.':`Side tilt ${Math.abs(sd).toFixed(1)}%: expect it to break ${sd>0?'right':'left'}.`;
   lines('Percent slope, saved',br+(zero?'':' Zero this phone once so the camera bump does not add to the slope.'),zero?'Measure again':'Zero this phone');$('lb').onclick=zero?measureSlope:zeroPhone;
+  if(tab==='read'){tilted(pct(mid(w,'b')-z.b),sd);$('lb').onclick=zero?measureSlope:zeroPhone;say(`Slope ${Math.hypot(pct(mid(w,'b')-z.b),sd).toFixed(1)} percent. Ball at ${hour(clock).replace(':30',' thirty')}. `+(rd?words(rd).join(' '):''));return}
   say((Math.abs(x)<.3?'Flat.':Math.abs(x).toFixed(1)+' percent '+(x>0?'uphill.':'downhill.'))+' '+br)}))return;
  lines('Lay the phone flat on your line','Screen up, with the top pointing at the hole.');say('Lay the phone flat, with the top pointing at the hole.')}
 async function zeroPhone(){let step=1,first=null,wait=0;const ask=()=>{const a=step===1?'Zero, 1 of 2. Lay the phone flat on a table, then tap Next.':'Zero, 2 of 2. Turn it end for end on the same spot, then tap Next.';lines(a,step===1?'Any table works, even if it is not level.':'','Next','Cancel');say(a)};
@@ -328,9 +436,9 @@ $('voice').onclick=()=>{voice=!voice;$('voice').textContent=voice?'Voice on':'Vo
 /* ---------- what is remembered ---------- */
 /* Slope can be a menu step or a measured value, which gets its own menu entry. */
 function setSlope(x){x=Math.max(-9,Math.min(9,Math.round(x*10)/10))||0;const e=$('slope');let q=[...e.options].find(q=>+q.value===x);if(!q){e.querySelector('[data-m]')?.remove();q=new Option(`${Math.abs(x)}% ${x>0?'uphill':'downhill'}`,x);q.dataset.m=1;e.prepend(q)}e.value=q.value}
-const keep=['target','stimp','slope','past','gmin','gmax','bpm'];
-try{const s=JSON.parse(localStorage.livePutt||'{}');for(const k of keep)if(s[k]!=null){if(k==='slope')setSlope(parseFloat(String(s[k]).replace('−','-'))||0);else $(k).value=s[k]}if(Array.isArray(s.cal2))cal=s.cal2;if(Array.isArray(s.games))games=s.games;if(s.guess)$('guess').click()}catch{}board();
-function local(){try{localStorage.livePutt=JSON.stringify({...Object.fromEntries(keep.map(k=>[k,k==='target'&&oldTarget!==null?oldTarget:$(k).value])),games,guess,cal2:cal,zero})}catch{}}
+const keep=['target','stimp','slope','past','gmin','gmax','bpm','rd','rs'];
+try{const s=JSON.parse(localStorage.livePutt||'{}');for(const k of keep)if(s[k]!=null){if(k==='slope')setSlope(parseFloat(String(s[k]).replace('−','-'))||0);else $(k).value=s[k]}if(Array.isArray(s.cal2))cal=s.cal2;if(Array.isArray(s.games))games=s.games;if(s.clock>0)clock=s.clock;if(s.coach?.best&&Array.isArray(s.coach.log))coach=s.coach;if(PLAN[s.focus]){focus=s.focus;for(const b of $('fo').children)b.classList.toggle('main',b.dataset.f===focus)}if(s.guess)$('guess').click()}catch{}board();progress();
+function local(){try{localStorage.livePutt=JSON.stringify({...Object.fromEntries(keep.map(k=>[k,k==='target'&&oldTarget!==null?oldTarget:$(k).value])),games,clock,coach,focus,guess:guess&&ses?.k!=='dist',cal2:cal,zero})}catch{}}
 for(const k of keep)$(k).oninput=()=>{local();render()};
 async function saveCal(){local();render();try{if(store)await store.set(zero?{logs:cal,zero}:{logs:cal})}catch{status("Couldn't save the correction to your account.",'bad')}}
 const teach=a=>{const p=putts.at(-1);if(!(a>0)||!p)return;cal=[...cal,Math.log(a/p.raw)].slice(-20);p.d=a;$('fix').hidden=true;saveCal();status(cal.length<4?'Saved '+cal.length+' of 4. Hit the next calibration putt.':'Calibrated from '+cal.length+' putts.')};
