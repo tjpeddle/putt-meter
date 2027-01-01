@@ -270,8 +270,9 @@ function endGame(){game=null;if(oldTarget!==null)$('target').value=oldTarget;old
 function keepGames(){local();try{if(logs)logs.doc('games').set({kind:'games',list:games}).catch(()=>{})}catch{}}
 $('gb').onclick=()=>{if(game){endGame();$('gt').textContent='Game ended.';return}clearTimeout(held);held=0;oldTarget=$('target').value;game={s:0,l:[],t:0};$('gr').textContent='Finish at the hole or just past it for 3 points.';deal();board();wake();say('Putt one. '+game.t+' feet.')};
 /* ---------- green reading: clock, zero break line, aim spot ---------- */
+/* The .85 matches published break charts and Vector Putting figures, which run a little under pure physics. */
 /* Rolls the ball backward from the hole, arriving with enough pace to finish "Best finish past hole" beyond it, until it reaches the ball's distance at the ball's clock position. Up the slope is +y. */
-function readPutt(D,c,S,st,past){const ar=VS*VS/(2*st*FT),ag=5/7*9.81*S/100,d=D*FT,tc=c*Math.PI/6,wrap=a=>{a%=2*Math.PI;return a>Math.PI?a-2*Math.PI:a<-Math.PI?a+2*Math.PI:a};
+function readPutt(D,c,S,st,past){const ar=VS*VS/(2*st*FT),ag=.85*5/7*9.81*S/100,d=D*FT,tc=c*Math.PI/6,wrap=a=>{a%=2*Math.PI;return a>Math.PI?a-2*Math.PI:a<-Math.PI?a+2*Math.PI:a};
  const back=(psi,keep)=>{const ae=Math.max(.12,ar+ag*Math.cos(psi)),v=Math.sqrt(2*ae*past*FT);let x=0,y=0,vx=v*Math.sin(psi),vy=v*Math.cos(psi);const dt=.004,P=keep?[[0,0]]:null;
   for(let i=0;i<9000;i++){const s=Math.hypot(vx,vy);if(s<.02)return null;const wx=vx+ar*vx/s*dt,wy=vy+ar*vy/s*dt+ag*dt,nx=x-(vx+wx)/2*dt,ny=y-(vy+wy)/2*dt;if(keep&&i%12===0)P.push([nx,ny]);if(Math.hypot(nx,ny)>=d){if(keep)P.push([nx,ny]);return{x:nx,y:ny,vx:wx,vy:wy,P}}x=nx;y=ny;vx=wx;vy=wy}return null};
  const f=p=>{const r=back(p);return r?wrap(Math.atan2(r.x,r.y)-tc):null};let a=tc+Math.PI,fa=f(a);if(fa===null)return null;let b=a-fa,fb;
